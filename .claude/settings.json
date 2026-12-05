@@ -5,6 +5,8 @@
     }
   },
   "enabledPlugins": {
-    "re-scale-hooks@kubuszok": true
+    "re-scale-hooks@kubuszok": true,
+    "sbt@kubuszok": true,
+    "metals@kubuszok": true
   }
 }
