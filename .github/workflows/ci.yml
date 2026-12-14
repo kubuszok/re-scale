@@ -19,9 +19,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: coursier/setup-action@v3.1.1
+      - uses: kubuszok/github-actions/setup-scala@main
         with:
           apps: scalafmt
+          cache: false
       - run: scalafmt --check
 
   jvm:
@@ -31,8 +32,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: coursier/cache-action@v9
-      - uses: coursier/setup-action@v3.1.1
+      - uses: kubuszok/github-actions/setup-scala@main
         with:
           jvm: 'temurin:17.0.15'
           apps: sbt
@@ -59,8 +59,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: coursier/cache-action@v9
-      - uses: coursier/setup-action@v3.1.1
+      - uses: kubuszok/github-actions/setup-scala@main
         with:
           jvm: 'temurin:17.0.15'
           apps: sbt
