@@ -34,10 +34,7 @@ final class SyntheticMemoryBoundSpec extends FunSuite {
   // assertion never has a chance to fire — munit kills the test first
   // and the failure shows up as a timeout instead of a budget breach.
   override def munitTimeout: scala.concurrent.duration.Duration =
-    if (sys.env.get("CI").contains("true"))
-      scala.concurrent.duration.Duration(240, "seconds")
-    else
-      scala.concurrent.duration.Duration(120, "seconds")
+    scala.concurrent.duration.Duration((walltimeBudgetSec * 2).toLong, "seconds")
 
   // -- Fixture -------------------------------------------------------
 
@@ -54,8 +51,16 @@ final class SyntheticMemoryBoundSpec extends FunSuite {
   // budget when CI=true so corpus generation + scan + measurement
   // fit even on weaker hosted hardware. The MEMORY budget stays the
   // same (512 MiB) — slow CPUs don't change the allocation peak.
-  private val walltimeBudgetSec: Double =
-    if (sys.env.get("CI").contains("true")) 120.0 else 30.0
+  //
+  // GitHub's macOS x86_64 runners (macos-15-intel) are slower again: in one
+  // run `enforce shortcuts` took 132.6 s there against ~32 s on the other
+  // three native runners, and `enforce stale-stubs` 34.5 s against ~10 s.
+  // They get 2.5x the CI budget, so the ratio to the other runners holds.
+  private val walltimeBudgetSec: Double = {
+    val ci = sys.env.get("CI").contains("true")
+    val macX64Runner = sys.env.get("RUNNER_OS").contains("macOS") && sys.env.get("RUNNER_ARCH").contains("X64")
+    if (!ci) 30.0 else if (macX64Runner) 300.0 else 120.0
+  }
 
   private val reScaleWrapper: Path =
     sys.env.get("RESCALE_STAGE_DIR") match {
