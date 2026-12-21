@@ -24,7 +24,7 @@ val fs2Version = "3.13.0"
 val catsParseVersion = "1.1.0"
 val munitVersion = "1.3.6" // 1.2.x pins Scala Native test-interface 0.5.10, below sbt-kubuszok's 0.5.12
 val munitCeVersion = "2.2.0"
-val kindlingsVersion = "0.1.0"
+val kindlingsVersion = "0.4.2"
 
 // Immix heap ceiling compiled into the executable, so no wrapper has to set it; GC_MAXIMUM_HEAP_SIZE still overrides.
 val maxHeapSize = "1G"
