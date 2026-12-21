@@ -15,7 +15,7 @@ import kubuszok.sbt.*
 import kubuszok.sbt.KubuszokPlugin.autoImport.*
 import scala.scalanative.build.*
 
-val scala3 = "3.8.3"
+val scala3 = "3.8.4"
 val platforms = List(VirtualAxis.jvm, VirtualAxis.native)
 
 // Bumping these requires re-running the memory-bound test suite.
